@@ -6,6 +6,12 @@ Here you will find our standalone coloured brand mark, application icon for macO
 
 Should you have any questions, please open an issue in this repository and we'll get back to you.
 
+## Marketing graphics
+
+[![Light and dark versions of the Astrid banner, social preview, library, video player and feature overview](marketing/contact-sheet.png)](marketing/README.md)
+
+[Browse the graphics and editable sources](marketing/README.md) for image sizes, download links and credits.
+
 ## When should these assets be used?
 
 The artwork in this repository is intended for use within the Astrid project, including the application itself and related materials.
