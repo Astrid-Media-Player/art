@@ -24,9 +24,9 @@ Use WebP in documentation and PNG for social uploads. The GitHub preview must be
 
 ## README screenshots
 
-The banner introduces Home with the tagline **Your Silo library on Mac.** In the [gallery](../README.md#inside-astrid), the first row follows a film from its details to playback. The next row pairs a series with an episode. The wider audiobook card shows the chapter list alongside the listening controls. Connection and sign-in appear together under setup. The screenshot links open lossless captures.
+The banner introduces Home with the tagline **Your Silo library on Mac.** In the [gallery](../README.md#inside-astrid), the first row follows a film from its details to playback. The next row pairs a series with an episode. The wider audiobook card shows the chapter list alongside the listening controls. The final full-width card shows how to connect to a Silo server. The screenshot links open lossless captures.
 
-Use [light and dark WebP cards](gallery/) at 1200 × 820 for pairs and 1920 × 800 for the audiobook player. Run `node marketing/sources/export.mjs gallery` for just these images. The `showcase` list controls their order in the contact sheet. Keep the two READMEs in the same order. Settings and collection graphics are available separately for documentation.
+Use [light and dark WebP cards](gallery/) at 1200 × 820 for pairs and 1920 × 800 for the audiobook player and connection screen. Run `node marketing/sources/export.mjs gallery` for just these images. The `showcase` list controls their order in the contact sheet. Keep the two READMEs in the same order. Settings and collection graphics are available separately for documentation.
 
 ## Rebuild and extend
 
@@ -42,7 +42,7 @@ For a feature, add a lossless capture under `sources/captures/`, record its pixe
 
 ## Capture and rights
 
-These images come from the running macOS app, Astrid 0.15.0, using the Silo demo. Home ends above Continue Watching. The television banner isolates the episode picker. The gallery uses cropped details from [Sherlock Holmes (1954), including The Case of Lady Beryl](https://www.fesfilms.com/public-domain/television/sh.html), listed as public domain by Festival Films. The crops exclude separate promotional posters and cast portraits. The audiobook uses the app’s own cover placeholder. The connection and sign-in windows use the updated frontend in an isolated copy of the app, with blank credentials and only the public demo address. No private account or server details are needed. No music library was available on this demo.
+These images come from the running macOS app, Astrid 0.15.0, using the Silo demo. Home ends above Continue Watching. The television banner isolates the episode picker. The gallery uses cropped details from [Sherlock Holmes (1954), including The Case of Lady Beryl](https://www.fesfilms.com/public-domain/television/sh.html), listed as public domain by Festival Films. The crops exclude separate promotional posters and cast portraits. The audiobook uses the app’s own cover placeholder. The connection screen uses the updated frontend in an isolated copy of the app with an empty address field. No private account or server details are needed. No music library was available on this demo.
 
 Capture a single window with macOS Screen Recording access. Accessibility can help navigate. Crop out unrelated art and personal information, convert to sRGB and strip metadata before adding sources. Never add raw desktop captures. Confirm the rights to each visible work before export.
 
