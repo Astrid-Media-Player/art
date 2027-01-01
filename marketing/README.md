@@ -22,6 +22,12 @@ Use WebP in documentation and PNG for social uploads. The GitHub preview must be
 | Appearance | 1920 × 1080 | [WEBP](features/appearance-light.webp) | [WEBP](features/appearance-dark.webp) |
 | Playback settings | 1920 × 1080 | [WEBP](features/preferences-light.webp) | [WEBP](features/preferences-dark.webp) |
 
+## README screenshots
+
+The banner uses the shared sign-in tagline, **Your Silo library on Mac.** The [README gallery](../README.md#inside-astrid) opens with the player, followed by the series and episode pages, audiobook chapters, subtitles and onboarding. Select a preview for its lossless source. The app stays dark in both GitHub appearances.
+
+Run `node marketing/sources/gallery.mjs` from the repository root to regenerate [WebP previews](gallery/) at 1600 pixels wide for playback and up to 960 pixels for the paired views. Use the same filenames for updated captures.
+
 ## Rebuild and extend
 
 The [Node exporter](sources/export.mjs), repository wordmarks, [Nunito](sources/fonts/) and lossless WebP captures are the editable masters. Use Node.js 24, Google Chrome, ImageMagick 7 and cwebp. Set `CHROME` to the browser executable if needed. From the repository root, run the following to rebuild all variants and save self-contained SVG masters outside the checkout.
@@ -36,7 +42,7 @@ For a feature, add a lossless capture under `sources/captures/`, record its pixe
 
 ## Capture and rights
 
-These images come from the running macOS app, Astrid 0.15.0, using the Silo demo. Home ends above Continue Watching. Television shows only the episode picker. The audiobook uses the app’s own cover placeholder. The remaining detail views show the actual dialogs or player. No private account or server details are needed. No music library was available on this demo.
+These images come from the running macOS app, Astrid 0.15.0, using the Silo demo. Home ends above Continue Watching. The television banner isolates the episode picker. The gallery uses cropped details from [Sherlock Holmes (1954), including The Case of Lady Beryl](https://www.fesfilms.com/public-domain/television/sh.html), listed as public domain by Festival Films. The crops exclude separate promotional posters and cast portraits. The audiobook uses the app’s own cover placeholder. The connection and sign-in windows use the updated frontend in an isolated copy of the app, with blank credentials and only the public demo address. No private account or server details are needed. No music library was available on this demo.
 
 Capture a single window with macOS Screen Recording access. Accessibility can help navigate. Crop out unrelated art and personal information, convert to sRGB and strip metadata before adding sources. Never add raw desktop captures. Confirm the rights to each visible work before export.
 
