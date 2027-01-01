@@ -65,31 +65,12 @@ Select a preview to see the original screenshot from the Silo demo.
   </picture>
 </a>
 
-<details>
-<summary>Connecting and signing in to Silo</summary>
-
-<table align="center">
-  <tr>
-    <td width="50%">
-      <a href="marketing/sources/captures/connect.webp">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="marketing/gallery/connect-dark.webp">
-          <img src="marketing/gallery/connect-light.webp" alt="Connect to Silo with a server address" width="100%">
-        </picture>
-      </a>
-    </td>
-    <td width="50%">
-      <a href="marketing/sources/captures/sign-in.webp">
-        <picture>
-          <source media="(prefers-color-scheme: dark)" srcset="marketing/gallery/sign-in-dark.webp">
-          <img src="marketing/gallery/sign-in-light.webp" alt="Sign in to the Silo demo with a password or device code" width="100%">
-        </picture>
-      </a>
-    </td>
-  </tr>
-</table>
-
-</details>
+<a href="marketing/sources/captures/connect.webp">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="marketing/gallery/connect-dark.webp">
+    <img src="marketing/gallery/connect-light.webp" alt="Connect to Silo with a server address" width="100%">
+  </picture>
+</a>
 
 [Big Buck Bunny](https://peach.blender.org/about/) © 2008 Blender Foundation / [www.bigbuckbunny.org](https://www.bigbuckbunny.org/), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Screenshots are cropped and scaled. The television views feature [Sherlock Holmes (1954)](https://www.fesfilms.com/public-domain/television/sh.html).
 

@@ -20,9 +20,8 @@ const captures = {
   "show-detail": [1395, 632],
   "episode-detail": [1053, 477],
   listening: [1480, 820],
-  // Frame the forms above the built-in swipes. Detail links retain the full window.
-  connect: [1200, 650],
-  "sign-in": [1200, 650],
+  // Crop the connection form above the built-in swipes. The detail link retains the full window.
+  connect: [840, 465],
   playback: [1920, 1050],
   television: [360, 115],
   audiobooks: [1070, 765],
@@ -78,7 +77,7 @@ for (const [name, label, source] of gallery) {
   ]);
 }
 
-// Keep the app large in paired README cards. The listening player spans both columns.
+// Keep the app large in paired README cards. Listening and connection span both columns.
 const showcase = [
   ["film-detail", "Films"],
   ["playback", "Playback"],
@@ -86,12 +85,21 @@ const showcase = [
   ["episode-detail", "Episodes"],
   ["listening", "Audiobooks"],
   ["connect", "Connect to Silo"],
-  ["sign-in", "Sign in to Silo"],
 ];
 for (const [source, label] of showcase) {
   const path = "gallery/" + source;
-  if (source === "listening") {
-    layouts.push([path, 1920, 800, label, [100, 235, 412], [107, 435, 75], 164, source, [610, 48, 1220]]);
+  if (source === "listening" || source === "connect") {
+    layouts.push([
+      path,
+      1920,
+      800,
+      label,
+      [100, 235, 412],
+      [107, 435, source === "connect" ? 62 : 75],
+      164,
+      source,
+      [610, 48, 1220],
+    ]);
     continue;
   }
   const [width, height] = captures[source];
@@ -113,9 +121,9 @@ function composition(layout, theme) {
     )
     .replace(/^[ \t]*<title>.*?<\/title>/m, "");
   const file = "sources/captures/" + source + ".webp";
-  const form = source === "connect" || source === "sign-in";
+  const form = source === "connect";
   const image = form
-    ? data("image/png", run("magick", file, "-crop", "1200x650+360+125", "+repage", "png:-"))
+    ? data("image/png", run("magick", file, "-crop", "840x465+540+210", "+repage", "png:-"))
     : name === "banners/banner"
       ? data(
           "image/jpeg",
@@ -124,7 +132,7 @@ function composition(layout, theme) {
       : data("image/webp", readFileSync(file));
   const height = (width * captures[source][1]) / captures[source][0];
   const card = name.startsWith("gallery/");
-  const align = card && source !== "listening" ? "end" : "start";
+  const align = card && w === 1200 ? "end" : "start";
   const text = ([left, top, size], value) =>
     `<text text-anchor="${align}" x="${left}" y="${top}" font-size="${size}" letter-spacing="${-size * 0.025}">${value}</text>`;
   const standalone = name.startsWith("social/") || name === "features/features";
