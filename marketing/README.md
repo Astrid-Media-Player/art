@@ -24,9 +24,9 @@ Use WebP in documentation and PNG for social uploads. The GitHub preview must be
 
 ## README screenshots
 
-The banner uses the shared sign-in tagline, **Your Silo library on Mac.** The [README gallery](../README.md#inside-astrid) opens with the player, followed by the series and episode pages, audiobook chapters, subtitles and onboarding. Select a preview for its lossless source. The app stays dark in both GitHub appearances.
+The banner introduces Home with the tagline **Your Silo library on Mac.** In the [gallery](../README.md#inside-astrid), the first row follows a film from its details to playback. The next row pairs a series with an episode. The wider audiobook card shows the chapter list alongside the listening controls. Connection and sign-in appear together under setup. The screenshot links open lossless captures.
 
-Run `node marketing/sources/gallery.mjs` from the repository root to regenerate [WebP previews](gallery/) at 1600 pixels wide for playback and up to 960 pixels for the paired views. Use the same filenames for updated captures.
+Use [light and dark WebP cards](gallery/) at 1200 × 820 for pairs and 1920 × 800 for the audiobook player. Run `node marketing/sources/export.mjs gallery` for just these images. The `showcase` list controls their order in the contact sheet. Keep the two READMEs in the same order. Settings and collection graphics are available separately for documentation.
 
 ## Rebuild and extend
 
@@ -36,7 +36,7 @@ The [Node exporter](sources/export.mjs), repository wordmarks, [Nunito](sources/
 MASTERS="$HOME/Astrid-masters" node marketing/sources/export.mjs
 ```
 
-Omit `MASTERS` for normal exports. To iterate on one pair, run `node marketing/sources/export.mjs social/social`. Run the full export before submitting to refresh the contact sheet.
+Omit `MASTERS` for normal exports. To iterate on one pair, run `node marketing/sources/export.mjs social/social`. Every export refreshes the contact sheet using the files on disk.
 
 For a feature, add a lossless capture under `sources/captures/`, record its pixel dimensions in `captures` and add a short label to `gallery`. For a release, copy the playback announcement row in `layouts`, give it a unique path and replace the label with the release name. The tuples set the canvas, wordmark position and width, text baseline and size, swipe height, capture key and capture position and width. Keep text clear of the window. Inspect both themes at full size and 320 pixels wide.
 
