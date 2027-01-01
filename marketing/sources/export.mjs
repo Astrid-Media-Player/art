@@ -16,6 +16,13 @@ const masters = process.env.MASTERS;
 const select = process.argv.slice(2);
 const captures = {
   home: [1920, 752],
+  "film-detail": [1010, 530],
+  "show-detail": [1395, 632],
+  "episode-detail": [1053, 477],
+  listening: [1480, 820],
+  // Frame the forms above the built-in swipes. Detail links retain the full window.
+  connect: [1200, 650],
+  "sign-in": [1200, 650],
   playback: [1920, 1050],
   television: [360, 115],
   audiobooks: [1070, 765],
@@ -71,6 +78,27 @@ for (const [name, label, source] of gallery) {
   ]);
 }
 
+// Keep the app large in paired README cards. The listening player spans both columns.
+const showcase = [
+  ["film-detail", "Films"],
+  ["playback", "Playback"],
+  ["show-detail", "TV shows"],
+  ["episode-detail", "Episodes"],
+  ["listening", "Audiobooks"],
+  ["connect", "Connect to Silo"],
+  ["sign-in", "Sign in to Silo"],
+];
+for (const [source, label] of showcase) {
+  const path = "gallery/" + source;
+  if (source === "listening") {
+    layouts.push([path, 1920, 800, label, [100, 235, 412], [107, 435, 75], 164, source, [610, 48, 1220]]);
+    continue;
+  }
+  const [width, height] = captures[source];
+  const y = Math.round(420 - (1080 * height) / (2 * width));
+  layouts.push([path, 1200, 820, label, [60, 35, 207], [1140, 82, 52], 114, source, [60, y, 1080]]);
+}
+
 function composition(layout, theme) {
   const [name, w, h, label, [lx, ly, lw], baseline, wave, source, [x, y, width]] = layout;
   const dark = theme === "dark";
@@ -85,16 +113,20 @@ function composition(layout, theme) {
     )
     .replace(/^[ \t]*<title>.*?<\/title>/m, "");
   const file = "sources/captures/" + source + ".webp";
-  const image =
-    name === "banners/banner"
+  const form = source === "connect" || source === "sign-in";
+  const image = form
+    ? data("image/png", run("magick", file, "-crop", "1200x650+360+125", "+repage", "png:-"))
+    : name === "banners/banner"
       ? data(
           "image/jpeg",
           run("magick", file, "-resize", "1400x", "-sampling-factor", "4:4:4", "-quality", "92", "jpg:-"),
         )
       : data("image/webp", readFileSync(file));
   const height = (width * captures[source][1]) / captures[source][0];
+  const card = name.startsWith("gallery/");
+  const align = card && source !== "listening" ? "end" : "start";
   const text = ([left, top, size], value) =>
-    `<text x="${left}" y="${top}" font-size="${size}" letter-spacing="${-size * 0.025}">${value}</text>`;
+    `<text text-anchor="${align}" x="${left}" y="${top}" font-size="${size}" letter-spacing="${-size * 0.025}">${value}</text>`;
   const standalone = name.startsWith("social/") || name === "features/features";
   const size = Math.round(w * 0.012);
   const credits = credit.map((line, i) => text([lx, h - wave - (2 - i) * size * 1.4, size], line)).join("");
@@ -110,16 +142,18 @@ ${baseline ? text(baseline, label) : ""}
 ${standalone ? credits : ""}
 <g style="filter:drop-shadow(0 ${w * 0.009}px ${w * 0.013}px #0004)">
 <image href="${image}" x="${x}" y="${y}" width="${width}" height="${height}" clip-path="url(#window)"/>
-</g></svg>`;
+</g>
+${card ? `<rect x="${x}" y="${y}" width="${width}" height="${height}" rx="${radius}" fill="none" stroke="${ink}" stroke-opacity=".22" stroke-width="2"/>` : ""}
+</svg>`;
 }
 
 try {
-  const rows = [];
+  let rendered = 0;
   for (const layout of layouts) {
     const [path, w, h] = layout;
-    if (select.length && !select.includes(path)) continue;
+    if (select.length && !select.includes(path) && !select.includes(path.split("/")[0])) continue;
     mkdirSync(path.split("/")[0], { recursive: true });
-    const pair = [];
+    rendered++;
     for (const theme of ["light", "dark"]) {
       const base = path + "-" + theme;
       const svg = composition(layout, theme);
@@ -145,7 +179,7 @@ try {
       if (run("magick", "identify", "-format", "%wx%h", temp + "/art.png").toString() !== w + "x" + h)
         throw new Error("Unexpected render size for " + base);
       run("magick", temp + "/art.png", "-strip", temp + "/clean.png");
-      if (!path.startsWith("features/") || path === "features/features")
+      if (!path.startsWith("gallery/") && (!path.startsWith("features/") || path === "features/features"))
         writeFileSync(base + ".png", readFileSync(temp + "/clean.png"));
       run(
         "cwebp",
@@ -159,14 +193,17 @@ try {
         "-o",
         base + ".webp",
       );
-      pair.push(base + ".webp");
     }
+  }
+  if (!rendered) throw new Error("No matching layouts");
+  const rows = [];
+  for (const [path] of layouts) {
+    const pair = [path + "-light.webp", path + "-dark.webp"];
     const row = temp + "/" + rows.length + ".png";
     run("magick", ...pair, "-resize", "520x", "-bordercolor", "#ffffff", "-border", "5", "+append", row);
     rows.push(row);
   }
-  if (!rows.length) throw new Error("No matching layouts");
-  if (!select.length) run("magick", ...rows, "-append", "-strip", "-quality", "92", "contact-sheet.webp");
+  run("magick", ...rows, "-append", "-strip", "-quality", "92", "contact-sheet.webp");
 } finally {
   rmSync(temp, { recursive: true, force: true });
 }

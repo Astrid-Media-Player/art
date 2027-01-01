@@ -17,42 +17,79 @@ Should you have any questions, please open an issue in this repository and we'll
 
 ## Inside Astrid
 
-Select a screenshot to open the full capture from the Silo demo.
-
-<a href="marketing/sources/captures/playback.webp"><img src="marketing/gallery/playback.webp" alt="Big Buck Bunny paused in Astrid with the playback controls visible" width="100%"></a>
+Select a preview to see the original screenshot from the Silo demo.
 
 <table align="center">
   <tr>
-    <td width="50%" align="center" valign="top">
-      <a href="marketing/sources/captures/show-detail.webp"><img src="marketing/gallery/show-detail.webp" alt="Sherlock Holmes series details, resume point and subtitles" width="100%"></a>
-      <br><sub>TV show</sub>
+    <td width="50%">
+      <a href="marketing/sources/captures/film-detail.webp">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="marketing/gallery/film-detail-dark.webp">
+          <img src="marketing/gallery/film-detail-light.webp" alt="Big Buck Bunny film details, play button and audio options" width="100%">
+        </picture>
+      </a>
     </td>
-    <td width="50%" align="center" valign="top">
-      <a href="marketing/sources/captures/episode-detail.webp"><img src="marketing/gallery/episode-detail.webp" alt="The Case of Lady Beryl with episode playback and audio options" width="100%"></a>
-      <br><sub>Episode</sub>
-    </td>
-  </tr>
-  <tr>
-    <td width="50%" align="center" valign="top">
-      <a href="marketing/sources/captures/audiobooks.webp"><img src="marketing/gallery/audiobooks.webp" alt="Pride and Prejudice chapters and listening progress" width="100%"></a>
-      <br><sub>Audiobooks</sub>
-    </td>
-    <td width="50%" align="center" valign="top">
-      <a href="marketing/sources/captures/subtitles.webp"><img src="marketing/gallery/subtitles.webp" alt="Subtitle preferences and style preview" width="100%"></a>
-      <br><sub>Subtitles</sub>
+    <td width="50%">
+      <a href="marketing/sources/captures/playback.webp">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="marketing/gallery/playback-dark.webp">
+          <img src="marketing/gallery/playback-light.webp" alt="Big Buck Bunny paused with the playback controls visible" width="100%">
+        </picture>
+      </a>
     </td>
   </tr>
   <tr>
-    <td width="50%" align="center" valign="top">
-      <a href="marketing/sources/captures/connect.webp"><img src="marketing/gallery/connect.webp" alt="Astrid’s server address field and connection options" width="100%"></a>
-      <br><sub>Connect to Silo</sub>
+    <td width="50%">
+      <a href="marketing/sources/captures/show-detail.webp">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="marketing/gallery/show-detail-dark.webp">
+          <img src="marketing/gallery/show-detail-light.webp" alt="Sherlock Holmes series overview and resume point" width="100%">
+        </picture>
+      </a>
     </td>
-    <td width="50%" align="center" valign="top">
-      <a href="marketing/sources/captures/sign-in.webp"><img src="marketing/gallery/sign-in.webp" alt="Password and device code sign-in options on the public demo" width="100%"></a>
-      <br><sub>Sign in to Silo</sub>
+    <td width="50%">
+      <a href="marketing/sources/captures/episode-detail.webp">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="marketing/gallery/episode-detail-dark.webp">
+          <img src="marketing/gallery/episode-detail-light.webp" alt="The Case of Lady Beryl with episode details and playback options" width="100%">
+        </picture>
+      </a>
     </td>
   </tr>
 </table>
+
+<a href="marketing/sources/captures/listening.webp">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="marketing/gallery/listening-dark.webp">
+    <img src="marketing/gallery/listening-light.webp" alt="Pride and Prejudice in the audiobook player with chapters, speed and sleep timer" width="100%">
+  </picture>
+</a>
+
+<details>
+<summary>Connecting and signing in to Silo</summary>
+
+<table align="center">
+  <tr>
+    <td width="50%">
+      <a href="marketing/sources/captures/connect.webp">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="marketing/gallery/connect-dark.webp">
+          <img src="marketing/gallery/connect-light.webp" alt="Connect to Silo with a server address" width="100%">
+        </picture>
+      </a>
+    </td>
+    <td width="50%">
+      <a href="marketing/sources/captures/sign-in.webp">
+        <picture>
+          <source media="(prefers-color-scheme: dark)" srcset="marketing/gallery/sign-in-dark.webp">
+          <img src="marketing/gallery/sign-in-light.webp" alt="Sign in to the Silo demo with a password or device code" width="100%">
+        </picture>
+      </a>
+    </td>
+  </tr>
+</table>
+
+</details>
 
 [Big Buck Bunny](https://peach.blender.org/about/) © 2008 Blender Foundation / [www.bigbuckbunny.org](https://www.bigbuckbunny.org/), [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Screenshots are cropped and scaled. The television views feature [Sherlock Holmes (1954)](https://www.fesfilms.com/public-domain/television/sh.html).
 
